@@ -1,0 +1,68 @@
+<?php
+require __DIR__ . '/../../includes/db_connect.php';
+require __DIR__ . '/../../includes/layout.php';
+page_header('Results · Books');
+
+// Get filters
+$title  = $_GET['title']  ?? '';
+$y_from = $_GET['y_from'] ?? '';
+$y_to   = $_GET['y_to']   ?? '';
+$genre  = $_GET['genre']  ?? '';
+
+// Build SQL (prepared, safe)
+$sql = "
+  SELECT b.book_id, b.title, b.publish_year, g.name AS genre_name
+  FROM books b
+  LEFT JOIN genres g ON g.genre_id = b.genre_id
+  WHERE b.title LIKE CONCAT('%', ?, '%')
+";
+$params = [$title];
+$types  = "s";
+
+if ($y_from !== '') { $sql .= " AND b.publish_year >= ?"; $params[] = (int)$y_from; $types .= "i"; }
+if ($y_to   !== '') { $sql .= " AND b.publish_year <= ?"; $params[] = (int)$y_to;   $types .= "i"; }
+if ($genre  !== '') { $sql .= " AND g.name LIKE CONCAT('%', ?, '%')"; $params[] = $genre; $types .= "s"; }
+
+$sql .= " ORDER BY b.publish_year DESC, b.title ASC LIMIT 100";
+
+$stmt = $conn->prepare($sql);
+$stmt->bind_param($types, ...$params);
+$stmt->execute();
+$res = $stmt->get_result();
+?>
+<section class="card" style="margin-top:1.5rem">
+  <h1 style="margin-top:0">Search Results</h1>
+  <p class="tag">
+    Showing up to 100 matches for:
+    title “<?= htmlspecialchars($title) ?>”
+    <?php if($y_from!==''): ?> · from <?= htmlspecialchars($y_from) ?><?php endif; ?>
+    <?php if($y_to  !==''): ?> · to <?= htmlspecialchars($y_to) ?><?php endif; ?>
+    <?php if($genre !==''): ?> · genre “<?= htmlspecialchars($genre) ?>”<?php endif; ?>
+  </p>
+
+  <?php if ($res->num_rows === 0): ?>
+    <p>No books found.</p>
+  <?php else: ?>
+    <ul>
+      <?php while ($row = $res->fetch_assoc()): ?>
+        <li>
+          <a href="book_details.php?id=<?= (int)$row['book_id'] ?>">
+            <?= htmlspecialchars($row['title']) ?>
+          </a>
+          <?php if($row['publish_year']): ?>
+            (<?= htmlspecialchars($row['publish_year']) ?>)
+          <?php endif; ?>
+          <?php if($row['genre_name']): ?>
+            — <span class="tag"><?= htmlspecialchars($row['genre_name']) ?></span>
+          <?php endif; ?>
+        </li>
+      <?php endwhile; ?>
+    </ul>
+  <?php endif; ?>
+
+  <div class="btn-row">
+    <a class="btn" href="books_search.php">New Search</a>
+    <a class="btn" href="/~naliyev/bookreviews_input_site/index.php">Home</a>
+  </div>
+</section>
+<?php page_footer(); ?>

@@ -1,0 +1,157 @@
+/* BookReviews - Minimal, modern, accessible theme */
+:root{
+  --bg: #0f1220;
+  --bg-elev: #151933;
+  --text: #e9ecf1;
+  --muted: #b7bfd3;
+  --brand: #7aa2ff;
+  --brand-strong: #3e6bff;
+  --accent: #2be4ad;
+  --danger: #ff6b81;
+  --card: #12162a;
+  --border: #232849;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --radius: 16px;
+  --maxw: 1100px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+  color: var(--text);
+  background: var(--bg) url('img/background.jpg') no-repeat center/cover fixed;
+  line-height:1.6;
+}
+a{ color: var(--brand); text-decoration: none; }
+a:hover{ color: var(--brand-strong); }
+.container{ width:min(100% - 2rem, var(--maxw)); margin-inline:auto; }
+header{
+  position: sticky; top:0; z-index: 5;
+  backdrop-filter: blur(8px);
+  background: color-mix(in oklab, var(--bg), transparent 40%);
+  border-bottom: 1px solid var(--border);
+}
+.nav{
+  display:flex; align-items:center; justify-content:space-between; gap:1rem;
+  padding: .9rem 0;
+}
+.brand{ display:flex; align-items:center; gap:.7rem; font-weight:700; letter-spacing:.3px; }
+.brand img{ width:36px; height:36px; border-radius: 10px; }
+.nav a{ padding:.45rem .8rem; border-radius:10px; }
+.nav a.cta{ background: var(--brand); color:#071028; font-weight:600; box-shadow: var(--shadow); }
+.nav a.cta:hover{ background: var(--brand-strong); }
+.hero{
+  display:grid; grid-template-columns: 1.2fr 1fr; gap:2rem; align-items:center;
+  padding: clamp(2rem, 6vw, 5rem) 0 2rem;
+}
+.hero h1{ font-size: clamp(2rem, 5vw, 3.2rem); margin:.2rem 0 .6rem; line-height:1.15; }
+.hero p{ color: var(--muted); font-size: 1.05rem; }
+.card{
+  background: color-mix(in oklab, var(--card), transparent 10%);
+  border:1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding:1.2rem;
+}
+.grid{ display:grid; gap:1rem; grid-template-columns: repeat(3, minmax(0,1fr)); }
+@media (max-width: 900px){
+  .hero{ grid-template-columns: 1fr; }
+  .grid{ grid-template-columns: 1fr; }
+}
+.pill{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background: #0c1024; border:1px solid var(--border); color: var(--muted);
+  padding:.35rem .7rem; border-radius:999px; font-size:.9rem;
+}
+.features h3{ margin:.3rem 0; }
+.footer{
+  margin-top: 3rem; padding:2rem 0; color: var(--muted);
+  border-top:1px solid var(--border);
+  background: color-mix(in oklab, var(--bg), black 5%);
+}
+.disclaimer{ font-size:.9rem; color: var(--muted); }
+.btn-row{ display:flex; gap:.7rem; flex-wrap:wrap; margin:1rem 0 0; }
+.btn{
+  display:inline-flex; align-items:center; justify-content:center;
+  padding:.7rem 1rem; border-radius:12px; border:1px solid var(--border);
+  background: #0c1024; color: var(--text);
+}
+.btn:hover{ border-color: #3a427c; }
+.search{
+  display:flex; gap:.6rem; align-items:center; background:#0c1024; padding:.5rem; border-radius:12px;
+  border:1px solid var(--border);
+}
+.search input{
+  width:100%; border:none; outline:none; background:transparent; color: var(--text);
+  padding:.6rem .6rem; font-size:1rem;
+}
+.tag{ font-size:.8rem; color: var(--muted); }
+/* --- Header and Navigation Fix --- */
+header {
+  background: color-mix(in oklab, var(--bg), transparent 40%);
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.8rem 0;
+}
+
+.brand-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.brand-link:hover {
+  color: var(--brand);
+}
+
+.main-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 0.45rem 0.8rem;
+  border-radius: 10px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--brand-strong);
+}
+
+.main-nav a.cta {
+  background: var(--brand);
+  color: #071028;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+.main-nav a.cta:hover {
+  background: var(--brand-strong);
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+}
+/* --- Fix logo size and visibility --- */
+.logo {
+  width: 60px;               /* larger, easier to see */
+  height: 60px;
+  object-fit: contain;       /* keep proportions */
+  background-color: #fff;    /* white background behind transparent logos */
+  border-radius: 12px;       /* softer edges */
+  padding: 6px;              /* some breathing space */
+  box-shadow: 0 0 8px rgba(255,255,255,0.15);
+}
+

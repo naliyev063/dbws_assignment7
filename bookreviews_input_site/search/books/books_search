@@ -1,0 +1,32 @@
+<?php
+require __DIR__ . '/../../includes/layout.php';
+page_header('Search · Books');
+?>
+<section class="card" style="max-width:700px;margin:auto;margin-top:1.5rem">
+  <h1 style="margin-top:0">Search Books</h1>
+  <p class="tag">Tip: type part of the title. Year/Genre are optional.</p>
+
+  <form action="books_results.php" method="get" class="grid" style="grid-template-columns:1fr 1fr; gap:1rem">
+    <label style="grid-column:1/-1">Title contains
+      <input type="text" name="title" placeholder="e.g., ring" required>
+    </label>
+
+    <label>Publish year (from)
+      <input type="number" name="y_from" min="0" placeholder="e.g., 1990">
+    </label>
+
+    <label>Publish year (to)
+      <input type="number" name="y_to" min="0" placeholder="e.g., 2025">
+    </label>
+
+    <label style="grid-column:1/-1">Genre (optional)
+      <input type="text" name="genre" placeholder="e.g., Fantasy">
+    </label>
+
+    <div style="grid-column:1/-1">
+      <button class="btn" type="submit">Search</button>
+      <a class="btn" href="/~naliyev/bookreviews_input_site/maintenance.php">Back to Data Input</a>
+    </div>
+  </form>
+</section>
+<?php page_footer(); ?>
